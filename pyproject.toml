@@ -76,6 +76,14 @@ files = ["src", "tests", "examples"]
 module = ["sklearn.*", "matplotlib.*"]
 ignore_missing_imports = true
 
+# The library and example are fully typed. Tests are still type checked, but test functions
+# and fixtures do not need annotations.
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_defs = false
+disallow_untyped_calls = false
+disallow_incomplete_defs = false
+
 [tool.pytest.ini_options]
 addopts = "-ra --strict-markers"
 testpaths = ["tests"]

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import warnings
 from typing import Literal, get_args
 
 import numpy as np
@@ -16,8 +17,12 @@ _MAX_EXAMPLES = 3
 
 def _as_1d(values: ArrayLike, name: str) -> NDArray[np.float64]:
     try:
-        array = np.asarray(values)
-    except ValueError as error:  # ragged nested lists
+        # NumPy 2 raises ValueError for ragged nested lists; NumPy 1.x only warns, so the
+        # warning is raised as an error here to give the same message on both.
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            array = np.asarray(values)
+    except (ValueError, Warning) as error:
         msg = f"{name} must be a flat sequence of numbers."
         raise ValueError(msg) from error
 

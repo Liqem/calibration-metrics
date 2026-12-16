@@ -13,15 +13,16 @@
    - Workflow name: `release.yml`
    - Environment name: `pypi`
 4. **Create the `pypi` environment on GitHub.** In the repository: Settings, Environments, New environment, name it `pypi`. Optionally add yourself as a required reviewer so every release waits for your approval, and limit deployments to tags matching `v*`.
-5. **Check the version.** `version` in `pyproject.toml` is `0.1.0`. Change it and commit if you want a different first version.
-6. **Tag and push.** From an up to date `main` with a green CI run:
+5. **Make the README work on PyPI.** PyPI shows `README.md` but cannot follow links relative to the repository. Change the links to `examples/`, `docs/`, `STATUS.md` and `LICENSE` to full `https://github.com/Liqem/calibration-metrics/blob/main/...` addresses, use `https://raw.githubusercontent.com/Liqem/calibration-metrics/main/examples/reliability_diagram.png` for the image (this needs the repository to be public), and replace the "not on PyPI yet" wording.
+6. **Check the version.** `version` in `pyproject.toml` is `0.1.0`. Change it and commit if you want a different first version.
+7. **Tag and push.** From an up to date `main` with a green CI run:
 
    ```bash
    git tag v0.1.0
    git push origin v0.1.0
    ```
 
-7. **Watch the release.** In the Actions tab, the Release workflow builds the package, checks the tag matches the version, and publishes. Approve the `pypi` environment if you added a reviewer. The package then appears at <https://pypi.org/project/calibration-metrics/>.
-8. **Check the install** in a fresh environment: `pip install "calibration-metrics[plot]"`.
+8. **Watch the release.** In the Actions tab, the Release workflow checks the tag matches the version, runs the tests, builds the package and publishes. Approve the `pypi` environment if you added a reviewer. The package then appears at <https://pypi.org/project/calibration-metrics/>.
+9. **Check the install** in a fresh environment: `pip install "calibration-metrics[plot]"`.
 
 Optional dry run: register the same trusted publisher on <https://test.pypi.org>, add `repository-url: https://test.pypi.org/legacy/` under `with:` on the publish step on a branch, and push a test tag from that branch.

@@ -79,7 +79,7 @@ Lists and NumPy arrays both work. For a multi-class model, pass the probability 
 ValueError: y_prob must be between 0 and 1, but 1 value(s) are outside that range (for example 1.3). If these are scores or logits, convert them to probabilities first.
 ```
 
-Every public function has a docstring with an example.
+Every public function has a docstring, and all except the plotting function include a tested example.
 
 ## Worked example: accurate but overconfident
 
@@ -117,13 +117,13 @@ pytest --doctest-modules src tests --cov              # tests, fails below 100% 
 
 ## Test results
 
-From GitHub Actions. Each run executes the test suite (72 tests, including Hypothesis property tests) plus the 7 docstring examples, with branch coverage:
+From GitHub Actions. Each run executes the test suite (73 tests, including Hypothesis property tests) plus the 7 docstring examples, with branch coverage:
 
 | Job | Result |
 |-----|--------|
-| Python 3.10, 3.11, 3.12, 3.13, 3.14 on Ubuntu | 79 passed on each, 100% coverage |
-| Python 3.12 on Windows and macOS | 79 passed, 100% coverage |
-| Python 3.10 with the oldest supported NumPy (1.23.5), matplotlib (3.6.3) and scikit-learn (1.3.2) | 79 passed, 100% coverage |
+| Python 3.10, 3.11, 3.12, 3.13, 3.14 on Ubuntu | 80 passed on each, 100% coverage |
+| Python 3.12 on Windows and macOS | 80 passed, 100% coverage |
+| Python 3.10 with the oldest supported NumPy (1.23.5), matplotlib (3.6.3) and scikit-learn (1.3.2) | 80 passed, 100% coverage |
 | `ruff check`, `ruff format --check`, `mypy --strict` | clean |
 | `python -m build` and `twine check --strict` | passed |
 

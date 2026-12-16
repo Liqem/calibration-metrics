@@ -41,9 +41,17 @@ def test_quantile_edges_follow_the_data():
 
 def test_quantile_binning_reports_empty_bins_clearly():
     with pytest.raises(
-        ValueError, match=r"Could not make 4 equal-frequency bins: bin\(s\) .* only 2 distinct"
+        ValueError,
+        match=r"Could not make 4 equal-frequency bins: bin\(s\) .* \(2 distinct among 6\)",
     ):
         assign_bins([0.2, 0.2, 0.2, 0.8, 0.8, 0.8], n_bins=4, strategy="quantile")
+
+
+def test_quantile_binning_explains_ties_when_there_are_enough_distinct_values():
+    prob = [0.0] * 95 + [0.1, 0.2, 0.3, 0.4, 0.5]
+
+    with pytest.raises(ValueError, match=r"too many share one value \(6 distinct among 100\)"):
+        assign_bins(prob, n_bins=3, strategy="quantile")
 
 
 def test_quantile_binning_needs_at_least_as_many_predictions_as_bins():

@@ -61,7 +61,7 @@ def assign_bins(
 
     Raises:
         ValueError: If ``strategy="quantile"`` cannot make ``n_bins`` non-empty bins, which happens
-            when there are fewer distinct predictions than bins.
+            when there are too few distinct predictions or too many share one value.
 
     Example:
         >>> ids, edges = assign_bins([0.05, 0.1, 0.55, 1.0], n_bins=2)
@@ -77,8 +77,9 @@ def assign_bins(
         if empty.size:
             msg = (
                 f"Could not make {len(edges) - 1} equal-frequency bins: bin(s) "
-                f"{', '.join(map(str, empty.tolist()))} would be empty because there are only "
-                f"{np.unique(prob).size} distinct predictions among {prob.size}. "
+                f"{', '.join(map(str, empty.tolist()))} would be empty because there are too few "
+                "distinct predictions or too many share one value "
+                f"({np.unique(prob).size} distinct among {prob.size}). "
                 "Use fewer bins or strategy='uniform'."
             )
             raise ValueError(msg)

@@ -88,6 +88,6 @@ Short records of the main choices: what was chosen, the alternatives, and why.
 
 ## 15. Trusted publishing for releases
 
-- **Chosen:** a release workflow that runs only for `v*` tags, checks the tag matches the version in `pyproject.toml`, builds and checks the distribution, and publishes with PyPI trusted publishing (OpenID Connect) from a protected `pypi` environment.
+- **Chosen:** a release workflow that runs only for `v*` tags, checks the tag matches the version in `pyproject.toml`, runs the tests, builds and checks the distribution, and publishes with PyPI trusted publishing (OpenID Connect) from a protected `pypi` environment.
 - **Alternatives:** an API token stored as a repository secret.
 - **Why:** no long-lived secret to leak or rotate. Nothing has been published; the steps are in `STATUS.md`.
